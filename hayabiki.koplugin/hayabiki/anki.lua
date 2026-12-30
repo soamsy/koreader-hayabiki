@@ -5,18 +5,23 @@ local furigana = require("hayabiki/furigana")
 local logger = require("logger")
 
 local Anki = {
-    FIELDS = { reading = "Reading", sort = "Sort", query = "Query", pitch = "Pitch" }, -- Anki ignores the ones a note lacks
+    FIELDS = { reading = "Reading", sort = "Sort", query = "Query", pitch = "Pitch", furigana = "" }, -- Anki ignores the ones a note lacks
     settings = {},
 }
 
 local conf -- anki.koplugin's settings
 
-local function ruby(expression, reading)
-    local parts = {}
+local function anki_furigana(expression, reading)
+    local result = ""
     for i, piece in ipairs(furigana(expression, reading)) do
-        parts[i] = piece.rt and ("<ruby>%s<rt>%s</rt></ruby>"):format(piece.text, piece.rt) or piece.text
+        if piece.rt then
+            local ruby_space = i > 1 and " " or ""
+            result = result .. ruby_space .. piece.text .. "[" .. piece.rt .. "]"
+        else
+            result = result .. piece.text
+        end
     end
-    return table.concat(parts)
+    return result
 end
 
 -- Same output as Yomitan's {pitch-accent-positions}.
@@ -114,11 +119,12 @@ end
 local function fill_fields(fields, card, query)
     local names = Anki.fields()
     local values = {
-        [conf.word_field:get_value()] = ruby(card.expression, card.reading),
+        [conf.word_field:get_value()] = card.expression,
         [conf.def_field:get_value()] = card.glossary(),
         [names.reading] = card.reading,
         [names.sort] = card.expression,
         [names.query] = query,
+        [names.furigana] = anki_furigana(card.expression, card.reading),
     }
     local positions = pitch_positions(card.pitches)
     if #positions > 0 then

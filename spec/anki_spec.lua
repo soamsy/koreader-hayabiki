@@ -34,7 +34,7 @@ local fields = run({ hayabiki = {
         { title = "b", items = { { position = 3 } } },
     },
 } }, "食べ物")
-check(fields.Expression == "<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>", "furigana")
+check(fields.Expression == "食べ物" and fields.Furigana == nil, "plain word, furigana only when named")
 check(fields.English == "<ol></ol>" and fields.Reading == "たべもの" and fields.Sort == "食べ物", "glossary, reading, sort")
 check(select(2, fields.Pitch:gsub("<li>", "")) == 2 and fields.Pitch:find("<span>2</span>", 1, true), "pitches without repeats")
 check(fields.Source == "本 - 上" and fields.Sentence == "彼は食べ物だ", "source and sentence cleaned")
@@ -58,5 +58,8 @@ local card = { hayabiki = { expression = "犬", reading = "いぬ", glossary = f
 settings.anki_fields = { reading = "Kana", sort = "" }
 fields = run(card, "犬")
 check(fields.Kana == "いぬ" and fields.Reading == nil and fields.Sort == nil and fields[""] == nil and fields.Query == "犬", "field names")
+settings.anki_fields = { furigana = "Word Furigana" }
+fields = run({ hayabiki = { expression = "食べ物", reading = "たべもの", glossary = function() return "" end, pitches = {} } }, "食べ物")
+check(fields["Word Furigana"] == "食[た]べ 物[もの]", "furigana in Anki's format")
 settings.anki = false
 check(run(card, "犬").English == "raw", "turned off")
