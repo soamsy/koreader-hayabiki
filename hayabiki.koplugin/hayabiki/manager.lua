@@ -1105,13 +1105,17 @@ function Manager:menuItems()
         },
         Anki.available() and {
             text = _("Anki notes like Yomitan's"),
-            help_text = _("Furigana, reading, glossary, pitch accent and the sentence of the book, in the notes of the Anki plugin. Hold to change the names of the fields."),
+            help_text = _("Furigana, reading, glossary, pitch accent and the sentence of the book, in the notes of the Anki plugin."),
             checked_func = function() return self.settings.anki ~= false end,
             callback = function()
                 self.settings.anki = self.settings.anki == false
                 self.save()
             end,
-            hold_callback = function() self:showAnkiFields() end,
+        } or nil,
+        Anki.available() and {
+            text = _("Fields of the Anki note…"),
+            keep_menu_open = true,
+            callback = function() self:showAnkiFields() end,
         } or nil,
         Anki.available() and {
             text = _("Super compact definitions in Anki notes"),

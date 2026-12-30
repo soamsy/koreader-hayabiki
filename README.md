@@ -51,7 +51,7 @@ Also in `Japanese dictionary (Hayabiki)`:
 
 ## Anki
 
-With [anki.koplugin](https://github.com/Ajatt-Tools/anki.koplugin) installed, `Add to Anki` makes the same notes as Yomitan: furigana, glossary, and the sentence of the book even after following a link go to the fields of that plugin's profile, and the rest to `Reading`, `Sort` (dictionary form), `Query` (text in the book) and `Pitch`. Hold `Anki notes like Yomitan's` in the menu to change those names, or turn it off.
+With [anki.koplugin](https://github.com/Ajatt-Tools/anki.koplugin) installed, `Add to Anki` makes the same notes as Yomitan: furigana, glossary, and the sentence of the book even after following a link go to the fields of that plugin's profile, and the rest to `Reading`, `Sort` (dictionary form), `Query` (text in the book) and `Pitch`.
 
 Other plugins can read the same data from the `hayabiki` field of a dictionary result.
 
