@@ -4,9 +4,10 @@ local check = helper.check
 local function field(name) return { get_value = function() return name end } end
 package.loaded.anki_configuration = {
     word_field = field("Expression"), def_field = field("English"),
-    meta_field = field("Source"), context_field = field("Sentence"),
+    meta_field = field("Source"), context_field = field("Sentence"), image_field = field(nil),
 }
-package.loaded.logger = { err = print }
+local warnings = {}
+package.loaded.logger = { err = print, warn = function(...) warnings[#warnings + 1] = table.concat({ ... }, " ") end }
 -- anki.koplugin's note, reduced to what loads and runs extensions.
 local AnkiNote = { load_extensions = function(self) self.extensions = {} end }
 AnkiNote.__index = AnkiNote
@@ -24,7 +25,7 @@ local function run(result, word)
         Expression = word, English = "raw", Source = "N/A - 本 - 上 (39/789)", Sentence = "　彼は<b>" .. word .. "</b>だ",
     } }
     for _, extension in ipairs(Extension.extensions) do note = extension:run(note) end
-    return note.fields
+    return note.fields, note.picture
 end
 
 local fields = run({ hayabiki = {
@@ -71,5 +72,53 @@ settings.anki_supercompact = false
 run(card, "犬")
 check(requested == false, "super compact definitions turned off")
 settings.anki_supercompact = nil
+
+local Blitbuffer = require("ffi/blitbuffer")
+helper.dir("cache")
+package.loaded.datastorage = { getDataDir = function() return helper.tmp end }
+package.loaded["ui/renderimage"] = {
+    scaleBlitBuffer = function(_, bb, width, height)
+        bb:free()
+        return Blitbuffer.new(width, height)
+    end,
+}
+local function book(name, content)
+    local path = helper.tmp .. "/" .. name
+    local file = assert(io.open(path, "wb"))
+    file:write(content)
+    file:close()
+    return path
+end
+local book_a, book_b = book("a.epub", "first book"), book("b.epub", "second book")
+Extension.ui = {
+    document = { file = book_a },
+    bookinfo = { getCoverImage = function() return Blitbuffer.new(600, 900) end },
+}
+local _, picture = run(card, "犬")
+check(picture == nil, "no cover when no field is named")
+settings.anki_fields = { cover = "Picture" }
+_, picture = run(card, "犬")
+check(picture and picture.deleteExisting == true, "an existing cover is replaced, not duplicated")
+check(picture and picture.fields[1] == "Picture" and picture.filename:match("^hayabiki_cover_%x+%.jpg$") and #picture.data > 100, "cover sent as a picture")
+check(require("mime").unb64(picture.data):sub(1, 2) == "\255\216", "the picture is a JPEG")
+local _, other = run(card, "犬")
+check(other.filename == picture.filename, "the same book has the same file name")
+Extension.ui.document.file = book("copy.epub", "first book")
+_, other = run(card, "犬")
+check(other.filename == picture.filename, "the same book at another path has the same file name")
+Extension.ui.document.file = book_a
+Extension.ui.document.file = book_b
+_, other = run(card, "犬")
+check(other.filename ~= picture.filename, "another book another file name")
+Extension.ui.bookinfo.getCoverImage = function() end
+_, picture = run(card, "犬")
+check(picture == nil, "a book without a cover sends nothing")
+Extension.ui.bookinfo.getCoverImage = function() return Blitbuffer.new(600, 900) end
+package.loaded.anki_configuration.image_field = field("Image")
+_, picture = run(card, "犬")
+check(picture == nil and #warnings == 1, "the Anki plugin's own image field is left alone")
+package.loaded.anki_configuration.image_field = field(nil)
+Extension.ui = nil
+settings.anki_fields = nil
 settings.anki = false
 check(run(card, "犬").English == "raw", "turned off")

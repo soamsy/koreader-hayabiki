@@ -3,9 +3,12 @@
 
 local furigana = require("hayabiki/furigana")
 local logger = require("logger")
+local mime = require("mime")
+local sha2 = require("ffi/sha2")
+local util = require("util")
 
 local Anki = {
-    FIELDS = { reading = "Word Reading", query = "", pitch = "Pitch Accent", furigana = "Word Furigana" }, -- Anki ignores the ones a note lacks
+    FIELDS = { reading = "Word Reading", query = "", pitch = "Pitch Accent", furigana = "Word Furigana", cover = "" }, -- Anki ignores the ones a note lacks
     settings = {},
 }
 
@@ -135,6 +138,31 @@ local function fill_fields(fields, card, query)
     end
 end
 
+local COVER_WIDTH = 300
+local COVER_QUALITY = 85
+
+local function cover_picture(ui, field)
+    local bookinfo, document = ui and ui.bookinfo, ui and ui.document
+    if not (bookinfo and document) then return end
+    local cover = bookinfo:getCoverImage(document)
+    if not cover then return end
+    local width, height = cover:getWidth(), cover:getHeight()
+    if width > COVER_WIDTH then
+        local RenderImage = require("ui/renderimage")
+        cover = RenderImage:scaleBlitBuffer(cover, COVER_WIDTH, math.floor(height * COVER_WIDTH / width), true)
+    end
+    local path = require("datastorage"):getDataDir() .. "/cache/hayabiki-cover.jpg"
+    local written = cover:writeToFile(path, "jpg", COVER_QUALITY)
+    cover:free()
+    local file = written and io.open(path, "rb")
+    local data = file and file:read("*a")
+    if file then file:close() end
+    os.remove(path)
+    if not data or data == "" then return end
+    local book = util.partialMD5(document.file) or sha2.md5(document.file or "")
+    return { data = mime.b64(data), filename = "hayabiki_cover_" .. book .. ".jpg", deleteExisting = true, fields = { field } }
+end
+
 local Extension = {}
 
 function Extension:run(note)
@@ -146,6 +174,12 @@ function Extension:run(note)
     local selected = selected_in_book(self, note.fields)
     fill_fields(note.fields, result.hayabiki, selected or self.popup_dict.word)
     strip_fields(note.fields)
+    local cover_field = Anki.fields().cover
+    if cover_field ~= "" and conf.image_field:get_value() then
+        logger.warn("hayabiki: no book cover, the Anki plugin already has an image field")
+    elseif cover_field ~= "" then
+        note.picture = cover_picture(self.ui, cover_field)
+    end
     return note
 end
 

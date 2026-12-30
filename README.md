@@ -60,6 +60,7 @@ And if specified in Hayabiki's menu, Hayabiki will add the following extras:
 - Reading
 - Word with furigana (in Anki's `食[た]べ 物[もの]` format)
 - Pitch accent
+- Book cover (a small JPEG; skipped when the Anki plugin has an `Image Field` of its own)
 - Conjugated form the text uses
 
 Other plugins can read the same data from the `hayabiki` field of a dictionary result.
