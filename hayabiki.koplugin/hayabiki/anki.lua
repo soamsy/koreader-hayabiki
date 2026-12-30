@@ -120,7 +120,7 @@ local function fill_fields(fields, card, query)
     local names = Anki.fields()
     local values = {
         [conf.word_field:get_value()] = card.expression,
-        [conf.def_field:get_value()] = card.glossary(),
+        [conf.def_field:get_value()] = card.glossary(Anki.settings.anki_supercompact ~= false),
         [names.reading] = card.reading,
         [names.sort] = card.expression,
         [names.query] = query,

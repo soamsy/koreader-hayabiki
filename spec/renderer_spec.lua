@@ -165,6 +165,17 @@ checkFind("option: compact", withOptions({ compact = true }), "</table>cat; feli
 Renderer.options = { compact = true, forms = false }
 checkFind("option: compact glosses of JMdict", Renderer.popup(pageOf({ { glossary = { structured({ tag = "ul", data = { content = "glossary" },
     content = { { tag = "li", content = "old friend" }, { tag = "li", content = "playmate" } } }) } } })), "<div>old friend; playmate</div>")
+local daijirin = pageOf({ { glossary = { "（１）物に手をかけて近くへ寄せる。《引》\n（２）後ろにさがる。「進む」\n⇔押す" } } })
+checkFind("super compact: the cleaned lines as a list", Renderer.glossary(daijirin, true),
+    "<ul><li>物に手をかけて近くへ寄せる。《引》</li><li>後ろにさがる。</li></ul>")
+checkFind("super compact: a single line has no list", Renderer.glossary(pageOf({ { glossary = { "（１）一つだけ。" } } }), true), "\">一つだけ。</li>")
+checkFind("super compact: English lines of JMdict", Renderer.glossary(pageOf({ { glossary = { "old friend", "playmate" } } }), true),
+    "<ul><li>old friend</li><li>playmate</li></ul>")
+checkFind("super compact: escapes", Renderer.glossary(pageOf({ { glossary = { "a < b & c。" } } }), true), "a &lt; b &amp; c。")
+checkFind("super compact: leaves what it would empty", Renderer.glossary(pageOf({ { glossary = { "[0]" } } }), true), "[0]")
+checkFind("super compact: off by default", Renderer.glossary(daijirin), "（１）物に手をかけて近くへ寄せる。《引》")
+checkFind("super compact: not in the popup", Renderer.popup(daijirin), "（１）物に手をかけて近くへ寄せる。《引》")
+Renderer.options = { compact = true, forms = false }
 local conjugated = Renderer.popup(pageOf({ { glossary = { "to think" } } }), { "potential or passive", "negative" })
 checkFind("popup: conjugation", conjugated, "&nbsp;potential or passive&nbsp;« negative</div>")
 check("popup: no conjugation", Renderer.popup(pageOf({ { glossary = { "to think" } } }), {}):find("conjugation", 1, true), nil)

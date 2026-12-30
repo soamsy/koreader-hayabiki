@@ -61,5 +61,14 @@ check(fields.Kana == "いぬ" and fields.Reading == nil and fields.Sort == nil a
 settings.anki_fields = { furigana = "Word Furigana" }
 fields = run({ hayabiki = { expression = "食べ物", reading = "たべもの", glossary = function() return "" end, pitches = {} } }, "食べ物")
 check(fields["Word Furigana"] == "食[た]べ 物[もの]", "furigana in Anki's format")
+local requested
+card.hayabiki.glossary = function(supercompact) requested = supercompact return "g" end
+settings.anki_fields = nil
+run(card, "犬")
+check(requested == true, "definitions are cleaned by default")
+settings.anki_supercompact = false
+run(card, "犬")
+check(requested == false, "super compact definitions turned off")
+settings.anki_supercompact = nil
 settings.anki = false
 check(run(card, "犬").English == "raw", "turned off")

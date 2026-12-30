@@ -1,3 +1,4 @@
+local Cleanup = require("hayabiki/cleanup")
 local Strokes = require("hayabiki/strokes")
 local logger = require("logger")
 local _ = require("gettext")
@@ -425,7 +426,7 @@ local function entryTags(row, title, first, previous)
     return tagTable(tags), part_of_speech
 end
 
-local function glossaryRows(entries)
+local function glossaryRows(entries, supercompact)
     local rows = {}
     for entry in tables(entries) do
         local open = '<li data-dictionary="' .. str(entry.title):gsub("[&<>\"'`=]", HANDLEBARS_ESCAPES) .. '">'
@@ -435,7 +436,11 @@ local function glossaryRows(entries)
             if for_popup then tags, previous = entryTags(row, str(entry.title), previous == nil, previous) end
             for i, item in ipairs(list(row.glossary)) do items[i] = glossaryItem(item) end
             local body = items[1] or ""
-            if #items > 1 and for_popup and Renderer.options.compact then
+            local cleaned = supercompact and Cleanup.lines(list(row.glossary)) or {}
+            if #cleaned > 0 then
+                for i, line in ipairs(cleaned) do cleaned[i] = escapeText(line) end
+                body = #cleaned == 1 and cleaned[1] or "<ul><li>" .. table.concat(cleaned, "</li><li>") .. "</li></ul>"
+            elseif #items > 1 and for_popup and Renderer.options.compact then
                 body = table.concat(items, "; ")
             elseif #items > 1 then
                 body = "<ul><li>" .. table.concat(items, "</li><li>") .. "</li></ul>"
@@ -452,13 +457,13 @@ local function kanjiMeanings(item)
     return meanings
 end
 
-function Renderer.glossary(page)
+function Renderer.glossary(page, supercompact)
     if page.kanji then
         local rows = {}
         for item in tables(page.kanji) do rows[#rows + 1] = "<li>" .. table.concat(kanjiMeanings(item), "</li><li>") .. "</li>" end
         return '<div style="text-align: left;" class="yomitan-glossary"><ul>' .. table.concat(rows) .. "</ul></div>"
     end
-    return '<div style="text-align: left;" class="yomitan-glossary">' .. glossaryRows(list(page).entries) .. "</div>"
+    return '<div style="text-align: left;" class="yomitan-glossary">' .. glossaryRows(list(page).entries, supercompact) .. "</div>"
 end
 
 ---------------------------------------------------------------------------

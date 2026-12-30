@@ -325,7 +325,7 @@ function Lookup:toResult(page, dictionary_name)
             dictionary = table.concat(titles, ", "),
             expression = page.expression,
             reading = page.reading,
-            glossary = function() return Renderer.glossary(self:load(page).target or page) end,
+            glossary = function(supercompact) return Renderer.glossary(self:load(page).target or page, supercompact) end,
         }, { __index = function(_, name) return (name == "frequencies" or name == "pitches") and meta(name) or nil end }),
         page = page,
         load = function() return self:load(page) end,
