@@ -234,9 +234,11 @@ manager:changed()
 serve(2)
 online = false
 check(auto() == nil and installed_title() == "One auto 1", "no connection: nothing happens")
-online, settings.auto_update = true, false
+online, settings.auto_update = true, nil
+check(auto() == nil and installed_title() == "One auto 1", "off by default")
+settings.auto_update = false
 check(auto() == nil and installed_title() == "One auto 1", "switched off")
-settings.auto_update, battery = nil, 10
+settings.auto_update, battery = true, 10
 check(auto() == nil and installed_title() == "One auto 1", "low battery")
 battery = 80
 check(auto():find("One", 1, true) and installed_title() == "One auto 2", "downloaded and imported with no book open")

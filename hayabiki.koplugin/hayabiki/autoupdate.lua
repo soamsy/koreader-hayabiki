@@ -115,7 +115,7 @@ end
 
 function AutoUpdate.run(manager)
     local now = os.time()
-    if manager.settings.auto_update == false then return end
+    if manager.settings.auto_update ~= true then return end
     local list = now >= AutoUpdate.retry_at and connected() and AutoUpdate.due(manager, now) or {}
     if #list == 0 and #AutoUpdate.ready(manager, now, isReading()) == 0 then return end
     if not hasPower() or not hasSpace(manager.data_dir) then return end

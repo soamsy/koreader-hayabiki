@@ -1097,9 +1097,9 @@ function Manager:menuItems()
         {
             text = _("Update dictionaries automatically"),
             help_text = _("Every two weeks, and only when Wi-Fi is already on: it is never turned on for this, and mobile data is not used. New versions are downloaded in the background and imported once the book is closed, or after three days with it open. This plugin itself is only updated from \"Check for updates\"."),
-            checked_func = function() return self.settings.auto_update ~= false end,
+            checked_func = function() return self.settings.auto_update == true end,
             callback = function()
-                self.settings.auto_update = self.settings.auto_update == false
+                self.settings.auto_update = self.settings.auto_update ~= true
                 self.save()
                 AutoUpdate.schedule(self, 5)
             end,

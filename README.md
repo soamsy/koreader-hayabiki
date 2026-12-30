@@ -45,7 +45,7 @@ Also in `Japanese dictionary (Hayabiki)`:
 - `Popup`: furigana, tags, frequency, pitch accent (line and number, number, or off), JMdict's table of other forms, and compact definitions (the translations of a sense in one line). Hold one for an explanation.
 - `Sort by frequency`: which frequency dictionary puts common words first.
 - `Check for updates`: of the dictionaries, from the address in each zip, and of the plugin, from this repo.
-- `Update dictionaries automatically`, on by default: every two weeks, only when Wi-Fi is already on (it never turns it on, nor uses mobile data). New versions are downloaded in the background and imported once the book is closed, or after three days with it open.
+- `Update dictionaries automatically`, off by default: every two weeks, only when Wi-Fi is already on (it never turns it on, nor uses mobile data). New versions are downloaded in the background and imported once the book is closed, or after three days with it open.
 
 <img src="docs/images/options.png" alt="Options of the popup" width="420">
 
