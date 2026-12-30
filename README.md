@@ -30,7 +30,7 @@ It is made for Japanese and tested with it. Dictionaries of other languages in t
 ## Install
 
 1. Copy `hayabiki.koplugin` to `koreader/plugins/` (`/mnt/us/koreader/plugins/` on a Kindle) and restart KOReader.
-2. In the search menu (magnifying glass), open `Japanese dictionary (Hayabiki)`, at the end, then `Dictionaries`:
+2. In the search menu (magnifying glass), open `Settings`, then `Japanese dictionary (Hayabiki)`, at the end, then `Dictionaries`:
    - `Download` lists them by type: JMdict and Jitendex (words), JMnedict (names), KANJIDIC and stroke order (kanji), Jiten and JPDB (frequency) and Wadoku (pitch accent), each from its own site. JMdict and Jiten are enough to start.
    - Or use a Yomitan zip you already have: copy it to `koreader/data/hayabiki/` and choose `Import dictionaries`, or pick it from any folder with `Choose file`.
 

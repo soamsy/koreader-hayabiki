@@ -289,7 +289,7 @@ end
 function JapaneseDict:addToMainMenu(menu_items)
     menu_items.hayabiki = {
         text = _("Japanese dictionary (Hayabiki)"),
-        sorting_hint = "search",
+        sorting_hint = "search_settings",
         sub_item_table_func = function() return self.manager:menuItems() end,
     }
 end
