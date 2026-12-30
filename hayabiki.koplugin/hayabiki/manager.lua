@@ -1119,7 +1119,7 @@ function Manager:menuItems()
             callback = function() self:showAnkiFields() end,
         } or nil,
         Anki.available() and {
-            text = _("Super compact definitions in Anki notes"),
+            text = _("Compact definitions in Anki notes"),
             help_text = _("Cleans the definitions of the junk certain dictionaries add, such as sense numbers, labels, example quotes and notes, and puts what is left in the note as a list."),
             checked_func = function() return self.settings.anki_supercompact ~= false end,
             callback = function()
