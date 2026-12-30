@@ -917,6 +917,7 @@ function Manager:showAnkiFields()
     local dialog
     dialog = require("ui/widget/multiinputdialog"):new{
         title = _("Fields of the note"),
+        description = _("Be sure to set these in the Anki plugin's settings: Word Field, Context Field (the sentence) and Glossary Field (the meaning)."),
         fields = fields,
         buttons = { {
             { text = _("Cancel"), id = "close", callback = function() UIManager:close(dialog) end },
