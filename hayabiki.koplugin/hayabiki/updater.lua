@@ -6,8 +6,8 @@ local lfs = require("libs/libkoreader-lfs")
 
 local Updater = {
     -- The version of the last push, and the repository as it is there.
-    META_URL = "https://raw.githubusercontent.com/Jefik/koreader-hayabiki/main/hayabiki.koplugin/_meta.lua",
-    ZIP_URL = "https://github.com/Jefik/koreader-hayabiki/archive/refs/heads/main.zip",
+    META_URL = "https://raw.githubusercontent.com/soamsy/koreader-hayabiki/main/hayabiki.koplugin/_meta.lua",
+    ZIP_URL = "https://github.com/soamsy/koreader-hayabiki/archive/refs/heads/main.zip",
     FOLDER = "hayabiki.koplugin",
 }
 
