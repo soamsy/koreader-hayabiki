@@ -5,7 +5,7 @@ local furigana = require("hayabiki/furigana")
 local logger = require("logger")
 
 local Anki = {
-    FIELDS = { reading = "Reading", sort = "Sort", query = "Query", pitch = "Pitch", furigana = "" }, -- Anki ignores the ones a note lacks
+    FIELDS = { reading = "Word Reading", query = "", pitch = "Pitch Accent", furigana = "Word Furigana" }, -- Anki ignores the ones a note lacks
     settings = {},
 }
 
@@ -122,7 +122,6 @@ local function fill_fields(fields, card, query)
         [conf.word_field:get_value()] = card.expression,
         [conf.def_field:get_value()] = card.glossary(Anki.settings.anki_supercompact ~= false),
         [names.reading] = card.reading,
-        [names.sort] = card.expression,
         [names.query] = query,
         [names.furigana] = anki_furigana(card.expression, card.reading),
     }

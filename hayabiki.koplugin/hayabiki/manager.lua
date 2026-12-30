@@ -910,8 +910,8 @@ function Manager:frequencyMenu()
 end
 
 function Manager:showAnkiFields()
-    local keys = { "reading", "sort", "query", "pitch", "furigana" }
-    local labels = { reading = _("Reading"), sort = _("Dictionary form"), query = _("Conjugated form the book uses"), pitch = _("Pitch accent"), furigana = _("Word with furigana") }
+    local keys = { "reading", "pitch", "furigana", "query" }
+    local labels = { reading = _("Reading"), query = _("Conjugated form the book uses"), pitch = _("Pitch accent"), furigana = _("Word with furigana") }
     local names, fields = Anki.fields(), {}
     for i, key in ipairs(keys) do fields[i] = { description = labels[key], text = names[key], hint = _("left out") } end
     local dialog

@@ -51,7 +51,16 @@ Also in `Japanese dictionary (Hayabiki)`:
 
 ## Anki
 
-With [anki.koplugin](https://github.com/Ajatt-Tools/anki.koplugin) installed, `Add to Anki` makes the same notes as Yomitan: furigana, glossary, and the sentence of the book even after following a link go to the fields of that plugin's profile, and the rest to `Reading`, `Sort` (dictionary form), `Query` (text in the book) and `Pitch`.
+With [anki.koplugin](https://github.com/Ajatt-Tools/anki.koplugin) installed, hayabiki injects its own fields into what gets exported to Anki. Be sure to set the anki export field names in the Ajatt-Tools plugin, otherwise it will crash on export to Anki. Hayabiki will update Ajatt-Tools':
+- Word
+- Word Meaning
+- Sentence
+
+And if specified in Hayabiki's menu, Hayabiki will add the following extras:
+- Reading
+- Word with furigana (in Anki's `食[た]べ 物[もの]` format)
+- Pitch accent
+- Conjugated form the text uses
 
 Other plugins can read the same data from the `hayabiki` field of a dictionary result.
 
