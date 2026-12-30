@@ -37,7 +37,7 @@ local fields = run({ hayabiki = {
 } }, "食べ物")
 check(fields.Expression == "食べ物" and fields.Furigana == nil, "plain word, furigana only when named")
 check(fields.English == "<ol></ol>" and fields.Reading == "たべもの", "glossary, reading")
-check(select(2, fields.Pitch:gsub("<li>", "")) == 2 and fields.Pitch:find("<span>2</span>", 1, true), "pitches without repeats")
+check(fields.Pitch == "[3][2]", "pitches as plain brackets, without repeats")
 check(fields.Source == "本 - 上" and fields.Sentence == "彼は食べ物だ", "source and sentence cleaned")
 
 -- As anki.koplugin after a link: the sentence is only the word.

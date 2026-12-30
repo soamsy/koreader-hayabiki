@@ -29,14 +29,7 @@ end
 
 -- Same output as Yomitan's {pitch-accent-positions}.
 local function render_pitch(positions)
-    local items = {}
-    for i, position in ipairs(positions) do
-        items[i] = ('<span style="display: inline;"><span>[</span><span>%s</span><span>]</span></span>'):format(position)
-    end
-    if #items == 1 then
-        return items[1]
-    end
-    return "<ol><li>" .. table.concat(items, "</li><li>") .. "</li></ol>"
+    return "[" .. table.concat(positions, "][") .. "]"
 end
 
 -- "HLLH" counts as its first drop, as in Yomitan's plain positions.
